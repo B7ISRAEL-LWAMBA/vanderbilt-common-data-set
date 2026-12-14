@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanderbilt Common Data Set, Machine-Readable | Israel Lwamba</title>
+<meta name="description" content="A proof of concept that turns Vanderbilt University's Common Data Set spreadsheets into machine-readable data and accessible charts.">
+<style>
+  :root { --ink:#1c1c1c; --muted:#555; --gold:#866d4b; --line:#ddd; --bg:#fbfaf7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+  .kicker { font-family: system-ui, sans-serif; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin:0 0 8px; }
+  h1 { font-size: 2.1rem; line-height:1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  p, li { font-size: 1.05rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); }
+  .status { font-family: system-ui, sans-serif; background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold); padding:14px 18px; margin:24px 0; font-size:.95rem; }
+  ol li, ul li { margin-bottom: 6px; }
+  a { color: #5b4526; }
+  a:focus, a:hover { outline: 2px solid var(--gold); outline-offset: 2px; }
+  footer { margin-top: 48px; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Proof of concept · Israel Lwamba</p>
+  <h1>Vanderbilt's Common Data Set, made machine-readable</h1>
+  <p class="lead">Vanderbilt publishes 25 years of <a href="https://www.vanderbilt.edu/data/public-data/common-data-sets/">Common Data Sets</a> as downloadable spreadsheets and Word files. This project turns them into clean, structured data and charts that people, screen readers, search engines and AI tools can all read.</p>
+
+  <div class="status" role="status">
+    <strong>Status:</strong> in progress. The extraction pipeline and first charts (admissions, Section C1) are being built now. This page will update with live data.
+  </div>
+
+  <h2>The problem</h2>
+  <ul>
+    <li>The data sits in 25 files in four formats (.doc, .xls, .xlsx) with inconsistent names and layouts that change across years.</li>
+    <li>To compare even one number over time, a reader has to download and open every file by hand.</li>
+    <li>Nothing on the page is readable by a screen reader, a search engine or a data tool without opening the files.</li>
+  </ul>
+
+  <h2>What this project does</h2>
+  <ol>
+    <li><strong>Extract:</strong> a Python script reads each year's file, finds the admissions table (Section C1) even when its position shifts, and pulls applicants, admits and enrolled students.</li>
+    <li><strong>Standardize:</strong> one tidy dataset with a row per year, plus computed admit rate and yield, published as CSV and JSON at stable URLs.</li>
+    <li><strong>Visualize accessibly:</strong> every chart sits in a <code>&lt;figure&gt;</code> whose caption states the finding, with a plain HTML data table beside it that works without JavaScript. No value appears only in color or a hover tooltip.</li>
+    <li><strong>Describe:</strong> schema.org <code>Dataset</code> markup with source, date range and license, so search engines and AI tools can find and cite the data.</li>
+  </ol>
+
+  <h2>Source</h2>
+  <p>All data comes from Vanderbilt University's publicly posted <a href="https://www.vanderbilt.edu/data/public-data/common-data-sets/">Common Data Sets</a>, published by the Office of Data and Strategic Analytics. This is an independent student project, not an official Vanderbilt publication.</p>
+
+  <footer>
+    Built by <a href="https://www.linkedin.com/in/israel-lwamba">Israel Lwamba</a>, M.S. Data Science, Vanderbilt University ·
+    <a href="https://github.com/B7ISRAEL-LWAMBA/vanderbilt-common-data-set">Code on GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
